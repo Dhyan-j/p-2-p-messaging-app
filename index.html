@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TempChat - Professional P2P Secure Chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>TempChat</h1>
+            </div>
+            <div class="subtitle">Professional P2P Secure Chat • No Servers • 1 Hour Expiry</div>
+            <div class="header-nav">
+                <button id="showGlobal" class="btn btn-outline btn-sm">
+                    <i class="fas fa-globe"></i>
+                    Global
+                </button>
+            </div>
+        </header>
+
+        <!-- Landing Section -->
+        <section id="landing" class="section active">
+            <div class="professional-card welcome-card">
+                <h2><i class="fas fa-comments"></i> Welcome to TempChat</h2>
+                <p>Professional peer-to-peer communication with automatic code expiration. Send messages and files securely between any two devices worldwide, plus share images globally via Web3.Storage. No servers, no logging, pure P2P connection.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>End-to-End Encrypted</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-clock"></i>
+                        <span>1 Hour Expiration</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-network-wired"></i>
+                        <span>P2P Direct Connection</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-file"></i>
+                        <span>Secure File Sharing</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-globe"></i>
+                        <span>Global Connectivity</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-server"></i>
+                        <span>No Server Required</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-images"></i>
+                        <span>Global Image Sharing</span>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="createRoom" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Create New Chat
+                    </button>
+                    <button id="joinRoom" class="btn btn-secondary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Join Existing Chat
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Create Room Section -->
+        <section id="createRoomSection" class="section">
+            <div class="professional-card">
+                <h2><i class="fas fa-plus-circle"></i> Create New Chat Room</h2>
+                
+                <div class="connection-status">
+                    <div class="status-indicator" id="createStatus">
+                        <div class="status-dot"></div>
+                        <span>Initializing P2P connection...</span>
+                    </div>
+                </div>
+                
+                <div class="code-section">
+                    <h3><i class="fas fa-key"></i> Your Connection Code</h3>
+                    <div class="code-display">
+                        <textarea id="generatedCode" readonly placeholder="Generating code..."></textarea>
+                        <button id="copyCode" class="btn-icon" title="Copy Code">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="code-info">
+                        <span class="expiry-time">
+                            <i class="fas fa-clock"></i>
+                            Expires in: <span id="countdown">--:--:--</span>
+                        </span>
+                        <span class="status-badge" id="codeStatus">Generating...</span>
+                    </div>
+                </div>
+
+                <div class="instructions">
+                    <h4><i class="fas fa-info-circle"></i> Instructions:</h4>
+                    <ol>
+                        <li>Share this connection code with your chat partner</li>
+                        <li>Ask them to enter it in their "Join Existing Chat" section</li>
+                        <li>Wait for them to provide their response code</li>
+                        <li>Enter their code below to connect</li>
+                    </ol>
+                </div>
+
+                <div class="join-with-code">
+                    <h4><i class="fas fa-link"></i> Enter Partner's Response Code:</h4>
+                    <div class="code-input-group">
+                        <textarea id="partnerCode" placeholder="Enter partner's response code..."></textarea>
+                        <button id="connectBtn" class="btn btn-primary" disabled>
+                            <i class="fas fa-link"></i>
+                            Connect
+                        </button>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="resetConnection" class="btn btn-outline">
+                        <i class="fas fa-redo"></i>
+                        Reset Connection
+                    </button>
+                    <button id="backToLanding1" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Back
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Join Room Section -->
+        <section id="joinRoomSection" class="section">
+            <div class="professional-card">
+                <h2><i class="fas fa-sign-in-alt"></i> Join Existing Chat</h2>
+                
+                <div class="connection-status">
+                    <div class="status-indicator" id="joinStatus">
+                        <div class="status-dot online"></div>
+                        <span>Ready to connect</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="hostCode">
+                        <i class="fas fa-key"></i> Enter Host's Connection Code:
+                    </label>
+                    <textarea id="hostCode" placeholder="Enter the connection code here..."></textarea>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="generateResponseBtn" class="btn btn-primary">
+                        <i class="fas fa-key"></i>
+                        Generate Response Code
+                    </button>
+                </div>
+
+                <div class="response-code-section" id="responseCodeSection" style="display: none;">
+                    <h3><i class="fas fa-reply"></i> Your Response Code</h3>
+                    <div class="code-display">
+                        <textarea id="responseCode" readonly></textarea>
+                        <button id="copyResponseCode" class="btn-icon" title="Copy Code">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="code-info">
+                        <span class="expiry-time">
+                            <i class="fas fa-clock"></i>
+                            Expires in: <span id="responseCountdown">--:--:--</span>
+                        </span>
+                        <span class="status-badge active">Active</span>
+                    </div>
+                    <p class="instruction-text">Share this response code with the host so they can complete the connection.</p>
+                </div>
+
+                <div class="instructions">
+                    <h4><i class="fas fa-info-circle"></i> Instructions:</h4>
+                    <ol>
+                        <li>Enter the connection code provided by the chat host</li>
+                        <li>Click "Generate Response Code"</li>
+                        <li>Share your response code with the host</li>
+                        <li>Wait for the host to enter your code and connect</li>
+                    </ol>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="backToLanding2" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Back
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Section -->
+        <section id="chatSection" class="section">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="connection-info">
+                        <div class="status-dot online"></div>
+                        <span>Connected to peer</span>
+                    </div>
+                    <div class="chat-actions">
+                        <button id="copyChatCode" class="btn-icon" title="Connection Info">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                        <button id="disconnectBtn" class="btn btn-outline">
+                            <i class="fas fa-times"></i>
+                            Disconnect
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message welcome-message">
+                        <div class="message-content">
+                            <i class="fas fa-shield-alt"></i>
+                            <p>Secure P2P connection established! Your conversation is encrypted and direct between your devices.</p>
+                            <p>You can now send messages and files securely. Use the paperclip button to share files up to 50MB.</p>
+                            <small>This chat will automatically disconnect when either user leaves or after 1 hour.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                        <span></span><span></span><span></span>
+                        <span>Partner is typing...</span>
+                    </div>
+                    
+                    <!-- File Transfer Progress -->
+                    <div id="fileTransferProgress" class="file-transfer-progress" style="display: none;">
+                        <div class="file-transfer-info">
+                            <i class="fas fa-file"></i>
+                            <span id="fileTransferName"></span>
+                            <span id="fileTransferStatus"></span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="progressBarFill" class="progress-fill"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span id="progressText">0%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- File Input (Hidden) -->
+                    <input type="file" id="fileInput" multiple style="display: none;" accept="*/*">
+                    
+                    <div class="chat-input-group">
+                        <input type="text" id="messageInput" placeholder="Type your message..." maxlength="1000">
+                        <button id="fileBtn" class="btn-icon" title="Share Files">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <button id="sendBtn" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Global Image Sharing Section -->
+        <section id="globalSection" class="section">
+            <div class="global-container">
+                <div class="global-header">
+                    <div class="global-nav">
+                        <button id="returnHome" class="btn btn-outline btn-sm">
+                            <i class="fas fa-home"></i>
+                            Home
+                        </button>
+                    </div>
+                    <h2><i class="fas fa-globe"></i> Global Feed</h2>
+                    <p>True global sharing via IPFS • Posts accessible worldwide • 2 hours expiry • 5MB limit</p>
+                </div>
+
+                <!-- Web3.Storage Identity Section -->
+                <div id="web3Identity" class="web3-identity" style="display: none;">
+                    <div class="identity-info">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Connected as: <strong id="userEmail">Anonymous</strong></span>
+                        <button id="disconnectWeb3" class="btn btn-outline btn-sm">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Disconnect
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Global Upload Section -->
+                <div class="global-upload-section">
+                    <div class="upload-area" id="globalUploadArea">
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Share Your Image</h3>
+                            <p>Drag & drop or click to select • Max 5MB</p>
+                            <input type="file" id="globalImageInput" accept="image/*" style="display: none;">
+                            <button id="globalUploadBtn" class="btn btn-primary">
+                                <i class="fas fa-plus"></i>
+                                Choose Image
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Upload Progress -->
+                    <div id="globalUploadProgress" class="upload-progress" style="display: none;">
+                        <div class="upload-info">
+                            <i class="fas fa-upload"></i>
+                            <span id="globalUploadName"></span>
+                            <span id="globalUploadStatus"></span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="globalProgressBarFill" class="progress-fill"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span id="globalProgressText">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Global Feed -->
+                <div class="global-feed">
+                    <div class="feed-header">
+                        <h3><i class="fas fa-images"></i> Recent Posts</h3>
+                        <div class="feed-stats">
+                            <span id="globalPostCount">0</span> posts
+                        </div>
+                    </div>
+                    <div id="globalFeedContainer" class="global-feed-container">
+                        <div class="empty-feed">
+                            <i class="fas fa-seedling"></i>
+                            <p>No posts yet. Be the first to share globally!</p>
+                            <small>Posts are stored on IPFS and visible to all devices worldwide. Expires after 2 hours.</small>
+                        </div>
+                    </div>
+                    
+                    <div class="feed-actions">
+                        <button id="refreshFeed" class="btn btn-outline btn-sm">
+                            <i class="fas fa-sync-alt"></i>
+                            Refresh Feed
+                        </button>
+                        <button id="shareCurrentTab" class="btn btn-outline btn-sm">
+                            <i class="fas fa-share-alt"></i>
+                            Share Current Posts
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- File Preview Modal -->
+        <div id="filePreviewModal" class="file-preview-modal">
+            <div class="file-preview-content">
+                <div class="file-preview-header">
+                    <h3 id="previewFileName">File Preview</h3>
+                    <button id="closePreviewBtn" class="preview-close-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="file-preview-body">
+                    <div id="previewContainer" class="preview-container">
+                        <!-- Preview content will be inserted here -->
+                    </div>
+                    <div id="previewFileInfo" class="preview-file-info">
+                        <!-- File info will be inserted here -->
+                    </div>
+                </div>
+                <div class="file-preview-footer">
+                    <button id="downloadPreviewBtn" class="btn btn-primary">
+                        <i class="fas fa-download"></i>
+                        Download
+                    </button>
+                    <button id="openInNewTabBtn" class="btn btn-secondary">
+                        <i class="fas fa-external-link-alt"></i>
+                        Open
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay">
+            <div class="loading-spinner"></div>
+            <p>Establishing secure connection...</p>
+        </div>
+
+        <!-- Notification Toast -->
+        <div id="notification" class="notification">
+            <div class="notification-content">
+                <i class="notification-icon"></i>
+                <span class="notification-message"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

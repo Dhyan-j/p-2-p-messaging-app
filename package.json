@@ -1,0 +1,14 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "A professional, secure peer-to-peer chat application that runs locally without requiring any servers. Features a clean Supabase-style black and green theme, end-to-end encrypted communication, and file sharing capabilities.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+  }
+}
